@@ -1,0 +1,173 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 17,
+            "passed": 17,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1786161887.4745657,
+            "stop": 1786161888.0148034
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_gateway_health",
+                "status": "passed",
+                "duration": 0.262727207998978,
+                "start": 1786161887.598076,
+                "stop": 1786161887.8611972,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_current_signing_key_metadata",
+                "status": "passed",
+                "duration": 0.0046330780005519046,
+                "start": 1786161887.8613563,
+                "stop": 1786161887.8662431,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_publish_script_exists",
+                "status": "passed",
+                "duration": 0.00024302500060002785,
+                "start": 1786161887.8663702,
+                "stop": 1786161887.8668513,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_database_created",
+                "status": "passed",
+                "duration": 0.0031441589999303687,
+                "start": 1786161887.8669543,
+                "stop": 1786161887.8702888,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_manifest_table_exists",
+                "status": "passed",
+                "duration": 0.0312182079997001,
+                "start": 1786161887.870393,
+                "stop": 1786161887.901998,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_publication_receipts_exist",
+                "status": "passed",
+                "duration": 0.007188706000306411,
+                "start": 1786161887.9021335,
+                "stop": 1786161887.9095366,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_publications_table_exists",
+                "status": "passed",
+                "duration": 0.017972249000195006,
+                "start": 1786161887.909652,
+                "stop": 1786161887.9278815,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_publication_schema",
+                "status": "passed",
+                "duration": 0.007130671000595612,
+                "start": 1786161887.9280303,
+                "stop": 1786161887.9353929,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_no_untrusted_signature_status",
+                "status": "passed",
+                "duration": 0.006709983999826363,
+                "start": 1786161887.9355147,
+                "stop": 1786161887.9424284,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_expected_bundle_summary",
+                "status": "passed",
+                "duration": 0.007095187999766495,
+                "start": 1786161887.9425416,
+                "stop": 1786161887.9498425,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_key_id_present",
+                "status": "passed",
+                "duration": 0.007623240999237169,
+                "start": 1786161887.9499538,
+                "stop": 1786161887.957778,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_publication_status",
+                "status": "passed",
+                "duration": 0.007832962998691073,
+                "start": 1786161887.957884,
+                "stop": 1786161887.965925,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_publication_count",
+                "status": "passed",
+                "duration": 0.006541119999383227,
+                "start": 1786161887.9660301,
+                "stop": 1786161887.9727998,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_request_tokens_unique",
+                "status": "passed",
+                "duration": 0.010017215000516444,
+                "start": 1786161887.9729257,
+                "stop": 1786161887.983154,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_second_run_does_not_duplicate_publications",
+                "status": "passed",
+                "duration": 0.00960533800025587,
+                "start": 1786161887.9832592,
+                "stop": 1786161887.9930708,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_publication_ids_unique",
+                "status": "passed",
+                "duration": 0.006842425000286312,
+                "start": 1786161887.9931781,
+                "stop": 1786161888.0002198,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_every_publication_is_published",
+                "status": "passed",
+                "duration": 0.014023644999724638,
+                "start": 1786161888.0003233,
+                "stop": 1786161888.0145602,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

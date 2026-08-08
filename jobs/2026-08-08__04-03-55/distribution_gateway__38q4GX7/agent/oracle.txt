@@ -1,0 +1,2 @@
+[solve] ERROR: environment directory not found:
+[solve]   //environment

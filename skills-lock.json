@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "rewardkit": {
+      "source": "harbor-framework/harbor",
+      "sourceType": "github",
+      "skillPath": "skills/rewardkit/SKILL.md",
+      "computedHash": "741b11799d22de8329d9e752fd5a07e5dd3351233efe076565639e4bc78679a5"
+    }
+  }
+}

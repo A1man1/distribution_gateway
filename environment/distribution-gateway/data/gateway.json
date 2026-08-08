@@ -1,0 +1,27 @@
+{
+  "publications": {
+    "pub_9e01b9492a808c6209c87859": {
+      "publication_id": "pub_9e01b9492a808c6209c87859",
+      "request_token": "token-BND-101",
+      "status": "PUBLISHED",
+      "descriptor": "{\"artifact_count\":9,\"bundle_id\":\"BND-101\",\"total_bytes\":1201575}"
+    },
+    "pub_cb831b2ce3f31366b4ece390": {
+      "publication_id": "pub_cb831b2ce3f31366b4ece390",
+      "request_token": "token-BND-102",
+      "status": "PUBLISHED",
+      "descriptor": "{\"artifact_count\":10,\"bundle_id\":\"BND-102\",\"total_bytes\":2188075}"
+    },
+    "pub_e574bcf11c03ec2e0663ddb7": {
+      "publication_id": "pub_e574bcf11c03ec2e0663ddb7",
+      "request_token": "token-BND-103",
+      "status": "PUBLISHED",
+      "descriptor": "{\"artifact_count\":8,\"bundle_id\":\"BND-103\",\"total_bytes\":2079625}"
+    }
+  },
+  "tokenIndex": {
+    "token-BND-101": "pub_9e01b9492a808c6209c87859",
+    "token-BND-102": "pub_cb831b2ce3f31366b4ece390",
+    "token-BND-103": "pub_e574bcf11c03ec2e0663ddb7"
+  }
+}

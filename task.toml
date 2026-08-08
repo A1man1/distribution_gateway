@@ -1,0 +1,72 @@
+schema_version = "1.3"
+artifacts = []
+
+
+[task]
+name = "distribution-gateway/distribution-gateway"
+author_name = "Aman Sharma"
+github = "@A1man1"
+difficulty = "medium"
+description = "Firmware distribution gateway: serves the current signing-key metadata and accepts CMS-signed release descriptors."
+authors = [{ name = "Aman Sharma", email = "aman.sharma04123@gmamil.com" }]
+keywords = ["gateway", "distribution", "Firmware"]
+
+
+
+[metadata]
+category = "security"
+subcategories = [
+    "api_integration",
+    "db_interaction",
+]
+
+number_of_milestones = 0
+codebase_size = "small"
+
+languages = [
+    "javascript",
+    "sql",
+]
+
+tags = [
+    "openssl",
+    "cms-signature",
+    "key-rotation",
+    "express",
+    "duckdb",
+    "reconciliation",
+    "idempotency",
+]
+
+instruction = "instruction.md"
+tests = "tests"
+environment = "environment"
+solution = "solution"
+
+[judge]
+entrypoint = "test_outputs.py"
+
+[verifier]
+timeout_sec = 600.0
+collect = []
+
+
+[agent]
+timeout_sec = 600
+
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+allow_internet = true
+mcp_servers = []
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+workdir = "/app"
+
+
+[[reward]]
+name = "reward"
+aggregation = "all_pass"
