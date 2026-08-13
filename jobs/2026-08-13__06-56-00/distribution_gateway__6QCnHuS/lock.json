@@ -3,7 +3,7 @@
     "task": {
         "name": "distribution_gateway",
         "type": "local",
-        "digest": "sha256:383f45ce118e1759477d6a9d3bf12d802d4607cf603fbb6e039f020c0d13e23a",
+        "digest": "sha256:7654dadf7afb22179d372789ccd5448537506773f0ee2a48ae87dbb8b9461933",
         "path": "."
     },
     "install_only": false,

@@ -16,30 +16,46 @@ const execFileAsync = promisify(execFile);
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const ROOT = path.resolve(__dirname, "..");
+// ---------------------------------------------------------------------------
+// Runtime environment
+// ---------------------------------------------------------------------------
 
-const DB_FILE = path.join(ROOT, "releases.duckdb");
+// release-publisher.mjs is now:
+//   /solution/publisher/release-publisher.mjs
+//
+// The task environment is mounted separately at:
+//   /app/environment
+//
+// Therefore do NOT derive the environment root from __dirname.
+
+const ENVIRONMENT_ROOT =
+  process.env.HARBOR_ENVIRONMENT_ROOT || "/app/environment";
+
+const DB_FILE = path.join(
+  ENVIRONMENT_ROOT,
+  "releases.duckdb"
+);
 
 const CSV_FILE = path.join(
-    ROOT,
-    "fixtures",
-    "build_manifest.csv"
+  ENVIRONMENT_ROOT,
+  "fixtures",
+  "build_manifest.csv"
 );
 
 const CURRENT_CERT = path.join(
-    ROOT,
-    "app",
-    "keys",
-    "current",
-    "current.cert.pem"
+  ENVIRONMENT_ROOT,
+  "app",
+  "keys",
+  "current",
+  "current.cert.pem"
 );
 
 const CURRENT_KEY = path.join(
-    ROOT,
-    "app",
-    "keys",
-    "current",
-    "current.key.pem"
+  ENVIRONMENT_ROOT,
+  "app",
+  "keys",
+  "current",
+  "current.key.pem"
 );
 
 const GATEWAY = "http://127.0.0.1:7070";

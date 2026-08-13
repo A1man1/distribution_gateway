@@ -183,7 +183,7 @@ def test_current_signing_key_metadata():
         "http://127.0.0.1:7070/v1/signing-key/current",
         timeout=5,
     )
-
+# 
     assert response.status_code == 200
 
     body = response.json()
