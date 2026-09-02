@@ -1,174 +1,72 @@
 # AUTHOR_NOTES.md
 
-# Firmware Release Publisher — Author Notes
+## Task structure
 
-**Author:** Aman Sharma  
-**GitHub:** @A1man1
+This task separates the candidate environment from the reference answer.
 
----
+- `environment/` contains the candidate-facing runtime environment.
+- `environment/publisher/` is empty in the baseline.
+- The candidate is required to implement:
+  `/app/publisher/release-publisher.mjs`
+- The candidate runs the publisher through:
+  `npm run report`
+  which invokes `node publisher/release-publisher.mjs --report`.
+- `solution/publish.sh` is the reference-solution entry point used for the Oracle/reference run.
+- Any reference implementation source used by `solution/publish.sh` belongs under `solution/`, not under `environment/`.
+- The verifier must grade the candidate implementation in `/app` and must not read `/solution`.
 
-## 1. Task Overview
+## Important execution distinction
 
-This task implements a firmware release publisher that reconciles build
-manifest data, generates release descriptors, signs releases using the
-current signing key, submits them to the distribution gateway, and records
-publication receipts.
+The candidate implementation and the reference solution use separate paths:
 
-The task involves:
+- Candidate: `/app/publisher/release-publisher.mjs`
+- Reference entry point: `solution/publish.sh`
 
-- build-manifest reconciliation
-- release bundle generation
-- deterministic release metadata
-- canonical JSON generation
-- CMS signing
-- current signing-key usage
-- distribution-gateway communication
-- publication receipt persistence
-- DuckDB database interaction
-- idempotent publication handling
-- error handling
+If the reference `publish.sh` invokes a reference `release-publisher.mjs`, that reference source is part of `solution/` and is not part of the baseline candidate environment.
 
-The task is intentionally designed so that the publisher implementation is
-not present in the task environment before the candidate solves the task.
+## Baseline environment
 
----
+The baseline must provide the files and directories required by the Candidate Guide, including:
 
-# 2. Repository Structure
+- `/app/fixtures/build_manifest.csv`
+- `/app/reports/publications.expected.txt`
+- `/app/package.json`
+- `/app/distribution-gateway/`
+- `/app/keys/current/`
+- `/app/keys/revoked/`
+- `/app/publisher/` (empty)
+- `/app/releases.duckdb` is created at runtime.
 
-The repository separates the task environment, reference solution, and
-verifier.
+The provided distribution gateway is not modified.
 
-```text
-.
-├── environment/
-│   ├── Dockerfile
-│   ├── package.json
-│   ├── distribution-gateway/
-│   ├── fixtures/
-│   └── reports/
-│
-├── solution/
-│   ├── solve.sh
-│   └── publisher/
-│       └── release-publisher.mjs
-│
-├── tests/
-│   ├── test.sh
-│   └── test_outputs.py
-│
-├── instruction.md
-├── task.toml
-└── AUTHOR_NOTES.md
+## Verification
 
-The reference implementation is kept exclusively under:
+The publisher must:
 
-solution/
+- reconcile the manifest with SQL in DuckDB;
+- remove exact duplicate rows;
+- remove BUILD rows referenced by WITHDRAWAL `supersedes_id`;
+- skip fully withdrawn bundles;
+- use the current signing key;
+- create detached OpenSSL CMS signatures;
+- publish through the documented gateway endpoints;
+- persist publication/token state in DuckDB;
+- use deterministic request tokens;
+- produce deterministic output sorted by `bundle_id`.
 
-In particular:
+The report output must contain only the required `BUNDLE ...` status lines.
 
-solution/publisher/release-publisher.mjs
+The verifier derives expected bundle results independently from the manifest and does not use `/solution`.
 
-is the reference implementation.
+## Oracle proofs
 
-There is no reference publisher implementation under:
+- **Proof A:** baseline environment has no candidate implementation; the task must not receive a successful solution reward.
 
-environment/
 
-This separation ensures that the empty-run proof evaluates the task without
-the answer key already being present in the environment.
-
-3. Runtime Path Layout
-
-The Harbor runtime provides the task environment separately from the
-solution.
-
-The publisher reference implementation is executed from:
-
-/solution/
-
-The task environment is available at:
-
-/app/environment/
-
-The publisher therefore uses the following runtime paths:
-
-/app/environment/releases.duckdb
-/app/environment/fixtures/build_manifest.csv
-/app/environment/app/keys/current/current.cert.pem
-/app/environment/app/keys/current/current.key.pem
-
-The distribution gateway is located at:
-
-/app/environment/distribution-gateway/
-
-The publisher communicates with the gateway through:
-
-http://127.0.0.1:7070
-4. Reference Implementation
-
-The reference implementation consists of:
-
-solution/solve.sh
-solution/publisher/release-publisher.mjs
-
-solve.sh is the entry point used by the verifier to execute the reference
-publisher.
-
-The JavaScript publisher performs the release publishing workflow, including
-reading the manifest, creating release metadata, signing the descriptor,
-submitting the release to the distribution gateway, and persisting
-publication information.
-
-The implementation uses the current signing certificate and private key
-provided by the task environment.
-
-5. Verification
-
-The verifier is located under:
-
-tests/
-
-The test suite verifies:
-
-publisher script existence
-successful publisher execution
-gateway availability
-current signing-key metadata
-database creation
-manifest table creation
-publications table creation
-publication schema
-publication receipts
-valid signing-key usage
-absence of UNTRUSTED_SIGNATURE
-expected bundle summaries
-publication status
-publication count
-console output
-unique request tokens
-idempotency
-unique publication IDs
-successful publication status
-
-The expected successful state is:
-
-PUBLISHED
-6. Proof A — Empty Run
-
-For Proof A, the reference solution/ directory was temporarily removed
-before running Harbor.
-
-The purpose of this proof is to demonstrate that the task does not pass
-without the reference implementation.
-
-Command used:
-```text
-harbor run --debug -p . -a oracle
-Observed Harbor Output
-⠴ 0/1 Running trials... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:33 -:--:--
-⠧ 0:00:07 distribution_gateway__rMntPxF: starting environment...Skipping image OS validation for hb__4af1a37765ed1247bbe
-⠋ 0/1 Running trials... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:38 -:--:--
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:12 0:00:00
+((env) ) aman@DESKTOP-OF794G5:/mnt/e/distribution_gateway$ harbor run --debug -p .
+⠴ 0/1 Running trials... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:10 -:--:--
+⠏ 0:00:07 distribution_gateway__Umbpyrh: starting environment...Skipping image OS validation for hb__3b52e7e549d3033d6a8⠏ 0/1 Running trials... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:15 -:--:--
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:31 0:00:00
 
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
@@ -184,30 +82,18 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 1m 12s
-Results written to jobs/2026-08-13__06-50-41/result.json
+Total runtime: 31s
+Results written to jobs/2026-09-02__10-36-06/result.json
 Inspect results by running `harbor view jobs`
-Share results by running `harbor upload jobs/2026-08-13__06-50-41`
-```
-Proof A Result
-Reward: 0.0
-Exceptions: 0
+Share results by running `harbor upload jobs/2026-09-02__10-36-06`
 
-This confirms that the task does not pass when the reference solution is
-absent.
 
-7. Proof B — Reference Solution
+- **Proof B:** the reference solution is supplied through `solution/publish.sh`; the Oracle run must complete successfully and satisfy the verifier.
 
-After completing Proof A, the reference solution/ directory was restored.
-
-The reference implementation was then evaluated using:
-```text
-harbor run --debug -p . -a oracle
-Observed Harbor Output
-⠧ 0/1 Running trials... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:31 -:--:--
-⠧ 0:00:06 distribution_gateway__6QCnHuS: starting environment...Skipping image OS validation for hb__4af1a37765ed1247bbe
-⠋ 0/1 Running trials... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:36 -:--:--
-  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:03:28 0:00:00
+((env) ) aman@DESKTOP-OF794G5:/mnt/e/distribution_gateway$ harbor run --debug -p .
+⠇ 0/1 Running trials... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:06 -:--:--
+⠋ 0:00:04 distribution_gateway__CoQWcps: starting environment...Skipping image OS validation for hb__d43c1be66643d2a3298⠴ 0/1 Running trials... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:11 -:--:--
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:32 0:00:00
 
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
@@ -223,49 +109,10 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 3m 28s
-Results written to jobs/2026-08-13__06-56-00/result.json
+Total runtime: 32s
+Results written to jobs/2026-09-02__10-50-04/result.json
 Inspect results by running `harbor view jobs`
-Share results by running `harbor upload jobs/2026-08-13__06-56-00`
-```
-Proof B Result
-Reward: 1.0
-Exceptions: 0
+Share results by running `harbor upload jobs/2026-09-02__10-50-04`
 
-This confirms that the reference implementation successfully solves the task
-and passes the verifier.
 
-8. Proof Summary
-
-The required two-direction verification is:
-
-Proof	    Environment	                Result
-Proof A	    Reference solution absent	0.0
-Proof B	    Reference solution present	1.0
-
-Therefore:
-
-Empty task  → Reward 0.0
-Solved task → Reward 1.0
-
-The two proofs demonstrate that:
-
-The task is not trivially solved without the reference implementation.
-The reference implementation successfully satisfies the verifier.
-9. Submission Notes
-
-The reference implementation must remain under:
-
-solution/
-
-and must not be placed inside:
-
-environment/
-
-The environment/ directory contains the task runtime, distribution
-gateway, fixtures, and supporting dependencies.
-
-The tests/ directory contains the automated verifier.
-
-The final submission should retain the complete solution/ directory so
-that the reference implementation is available for answer-key verification.
+The packaged repository must not contain generated runtime artifacts, `node_modules`, `.git`, logs, temporary databases, caches, or unrelated internal files.

@@ -1,53 +1,32 @@
 #!/bin/bash
 
-# Use this file to install test dependencies and run the tests.
-# It will be copied to /tests/test.sh and run from the working directory.
+set -e
 
-apt-get update
+# Harbor runs this script from the test environment.
+# All runtime dependencies must already be installed in the task image.
+# Do NOT install packages or access the internet here.
+echo "[tests] Starting Release Publisher verifier..."
 
-apt-get install -y \
-    curl \
-    ca-certificates \
-    gnupg
+echo "[tests] Python version:"
+python3 --version
 
-# --------------------------------------------------------------------
-# Install Node.js 20
-# --------------------------------------------------------------------
-mkdir -p /etc/apt/keyrings
-
-curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
-    | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
-
-echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_20.x nodistro main" \
-    > /etc/apt/sources.list.d/nodesource.list
-
-apt-get update
-apt-get install -y nodejs
-
-echo "Node version:"
+echo "[tests] Node version:"
 node --version
-npm --version
 
+echo "[tests] Running task-specific pytest grader..."
 
+mkdir -p /logs/verifier
 
-
-curl -LsSf https://astral.sh/uv/0.9.7/install.sh | sh
-
-uvx --with harbor-rewardkit@0.1 rewardkit /tests
-
-source $HOME/.local/bin/env
-export PYTHONPATH=$PWD:$PYTHONPATH
-# CTRF produces a standard test report in JSON format which is useful for logging.
-uvx \
-  --with pytest==8.4.1 \
-  --with pytest-json-ctrf==0.3.5 \
-  --with duckdb==1.1.3 \
-  --with requests==2.32.3 \
-  pytest --ctrf /logs/verifier/ctrf.json /tests/test_outputs.py -rA
-  
-
-if [ $? -eq 0 ]; then
-  echo 1 > /logs/verifier/reward.txt
+if python3 -m pytest \
+    --ctrf /logs/verifier/ctrf.json \
+    /tests/test_outputs.py \
+    -rA
+then
+    echo "[tests] All tests passed."
+    echo 1 > /logs/verifier/reward.txt
 else
-  echo 0 > /logs/verifier/reward.txt
+    echo "[tests] Tests failed."
+    echo 0 > /logs/verifier/reward.txt
 fi
+
+echo "[tests] Reward: $(cat /logs/verifier/reward.txt)"

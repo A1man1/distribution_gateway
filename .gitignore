@@ -30,3 +30,24 @@ data/*.sqlite3
 
 .agents/
 .claude/
+
+jobs/
+logs/
+
+
+# Runtime artifacts
+releases.duckdb
+environment/releases.duckdb
+environment/distribution-gateway/data/gateway.json
+
+
+# Local/debug files
+*.tmp
+*.bak
+debug/
+screenshots/
+
+# IDE
+.vscode/
+.idea/
+jobs/*

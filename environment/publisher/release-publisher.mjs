@@ -29,7 +29,7 @@ const __dirname = path.dirname(__filename);
 // Therefore do NOT derive the environment root from __dirname.
 
 const ENVIRONMENT_ROOT =
-  process.env.HARBOR_ENVIRONMENT_ROOT || "/app/environment";
+  process.env.HARBOR_ENVIRONMENT_ROOT || "/app/";
 
 const DB_FILE = path.join(
   ENVIRONMENT_ROOT,
@@ -44,7 +44,6 @@ const CSV_FILE = path.join(
 
 const CURRENT_CERT = path.join(
   ENVIRONMENT_ROOT,
-  "app",
   "keys",
   "current",
   "current.cert.pem"
@@ -52,7 +51,6 @@ const CURRENT_CERT = path.join(
 
 const CURRENT_KEY = path.join(
   ENVIRONMENT_ROOT,
-  "app",
   "keys",
   "current",
   "current.key.pem"

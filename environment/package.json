@@ -1,12 +1,11 @@
 {
-   "name": "distribution-gateway",
+  "name": "distribution-gateway",
   "version": "0.1.0",
   "private": true,
   "description": "Firmware distribution gateway: serves the current signing-key metadata and accepts CMS-signed release descriptors.",
-  "main": "environment/distribution-gateway/server.js",
   "scripts": {
-    "start": "node environment/distribution-gateway/server.js",
-    "test": "node --test tests/"
+    "test": "node --test tests/",
+    "report": "node publisher/release-publisher.mjs --report"
   },
   "dependencies": {
     "duckdb": "^1.4.4",

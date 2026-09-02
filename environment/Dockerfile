@@ -25,21 +25,23 @@ RUN pip install --no-cache-dir --break-system-packages \
         requests==2.32.3 \
         duckdb==1.1.3
 
+
+
+
 # --------------------------------------------------------------------
 # Application
 # --------------------------------------------------------------------
 WORKDIR /app
 
+
+
 # Copy dependency manifests first (better Docker layer caching)
-COPY package*.json ./
+COPY package*.json ./ 
 
 # Install Node dependencies once for the entire repository.
 # npm ci is preferred when package-lock.json exists.
-RUN if [ -f package-lock.json ]; then \
-        npm ci --no-audit --no-fund; \
-    else \
-        npm install --no-audit --no-fund; \
-    fi
+RUN npm install duckdb
+RUN npm install --no-audit --no-fund; 
 
 # --------------------------------------------------------------------
 # Copy project
@@ -51,22 +53,21 @@ COPY  . .
 # Generate signing certificates
 # --------------------------------------------------------------------
 RUN mkdir -p \
-        /app/environment/app/keys/current \
-        /app/environment/app/keys/revoked \
+        /app/keys/current \
+        /app/keys/revoked \
  && openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 3650 \
-      -keyout /app/environment/app/keys/current/current.key.pem \
-      -out    /app/environment/app/keys/current/current.cert.pem \
+      -keyout /app/keys/current/current.key.pem \
+      -out    /app/keys/current/current.cert.pem \
       -subj "/CN=fw-signing-2026-current/O=ReleaseEng/C=US" \
  && openssl req -x509 -newkey rsa:2048 -nodes -sha256 -days 3650 \
-      -keyout /app/environment/app/keys/revoked/revoked.key.pem \
-      -out    /app/environment/app/keys/revoked/revoked.cert.pem \
+      -keyout /app/keys/revoked/revoked.key.pem \
+      -out    /app/keys/revoked/revoked.cert.pem \
       -subj "/CN=fw-signing-2025-revoked/O=ReleaseEng/C=US" \
- && chmod -R a+rX /app/environment/app/keys
+ && chmod -R a+rX /app/keys
 
 # --------------------------------------------------------------------
 # Runtime
 # --------------------------------------------------------------------
-WORKDIR /app/environment
 
 ENV NODE_ENV=production
 
